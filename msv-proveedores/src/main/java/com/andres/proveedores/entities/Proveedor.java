@@ -1,0 +1,49 @@
+package com.andres.proveedores.entities;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "PROVEEDORES")
+public class Proveedor {
+	@Id
+	@GeneratedValue (strategy = GenerationType.SEQUENCE, generator = "PROVEEDORES_SEQ")
+	@SequenceGenerator(name = "PROVEEDORES_SEQ", sequenceName = "PROVEEDORES_SEQ", allocationSize = 1)//Auto incrementable de 1 en 1
+	@Column(name = "ID_PROVEEDOR")
+	private Long id; 
+	
+	@Column(name = "NOMBRE", nullable = false, length = 30)
+	private String nombre;
+	
+	@Column(name = "DIRECCION", nullable = false, length = 50)
+	private String direccion;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public String getDireccion() {
+		return direccion;
+	}
+
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
+}
